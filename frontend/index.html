@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Create Post</h2>
+<input id="text" placeholder="Write something"/>
+<button onclick="createPost()">Submit</button>
+
+<h3>Posts:</h3>
+<ul id="list"></ul>
+
+<script>
+async function createPost() {
+  const text = document.getElementById("text").value;
+  await fetch('/api/posts/create-post', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({content: text})
+  });
+  loadPosts();
+}
+
+async function loadPosts() {
+  const res = await fetch('/api/posts/get-posts');
+  const data = await res.json();
+  document.getElementById("list").innerHTML =
+    data.map(p => `<li>${p.content}</li>`).join('');
+}
+</script>
+</body>
+</html>
